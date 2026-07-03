@@ -13,7 +13,7 @@ CREATE TABLE Member (
     MemberNo        VARCHAR(6)   PRIMARY KEY,
     MemberName      VARCHAR(100) NOT NULL,
     MemberSurname   VARCHAR(100) NOT NULL,
-    MemberEmail     VARCHAR(100) NOT NULL,
+    MemberEmail     VARCHAR(150) NOT NULL,
     MemberPhone     VARCHAR(15)  NULL,
     PlanId          INT          NOT NULL REFERENCES BenefitPlan(PlanId),
     BenefitUsed     DECIMAL(10,2) NOT NULL DEFAULT 0
