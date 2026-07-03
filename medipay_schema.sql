@@ -1,7 +1,6 @@
--- ================================================
+
 -- MediPay: Medical Aid Claims & Payments Database
--- 01_schema.sql  |  Create tables
--- ================================================
+
 
 CREATE TABLE BenefitPlan (
     PlanId      INT IDENTITY(1,1) PRIMARY KEY,
