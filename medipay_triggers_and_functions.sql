@@ -22,7 +22,7 @@ BEGIN
     FROM   Member m
     JOIN   INSERTED i ON i.MemberNo = m.MemberNo
     JOIN   DELETED  d ON d.ClaimId  = i.ClaimId
-    WHERE  i.ClaimStatus = 'Approve'
+    WHERE  i.ClaimStatus = 'Approved'
     AND    d.ClaimStatus <> 'Approved';
 END;
 GO
