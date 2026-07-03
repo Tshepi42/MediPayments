@@ -62,6 +62,6 @@ RETURN
     FROM   Claim c
     JOIN   Payment p ON p.ClaimId = c.ClaimId
     WHERE  c.ProviderId  = @ProviderId
-    AND    c.ClaimStatus = 'Approved'
+    AND    c.ClaimStatus = 'Approved' --approved claims only 
 );
 GO
