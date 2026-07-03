@@ -105,4 +105,55 @@ END;
 GO
 
 
+-- SP 3: Cursor - email members near their limit
+-- (flag members at 80%+ of annual limit)
+
+CREATE PROCEDURE usp_NotifyMembersNearLimit
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @MemberName   VARCHAR(100);
+    DECLARE @MemberEmail  VARCHAR(150);
+    DECLARE @BenefitUsed  DECIMAL(10,2);
+    DECLARE @AnnualLimit  DECIMAL(10,2);
+    DECLARE @Remaining    DECIMAL(10,2);
+    DECLARE @Body         VARCHAR(500);
+
+    DECLARE cur_NearLimit CURSOR FOR
+        SELECT m.MemberName,
+               m.MemberEmail,
+               m.BenefitUsed,
+               bp.AnnualLimit
+        FROM   Member m
+        JOIN   BenefitPlan bp ON bp.PlanId = m.PlanId
+        WHERE  m.BenefitUsed >= (bp.AnnualLimit * 0.80);
+
+    OPEN cur_NearLimit;
+
+    FETCH NEXT FROM cur_NearLimit
+    INTO @MemberName, @MemberEmail, @BenefitUsed, @AnnualLimit;
+
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        SET @Remaining = @AnnualLimit - @BenefitUsed;
+
+        SET @Body = 'Dear ' + @MemberName +
+                    ', you have used R' + CAST(@BenefitUsed AS VARCHAR(10)) +
+                    ' of your R' + CAST(@AnnualLimit AS VARCHAR(10)) +
+                    ' annual benefit. Only R' + CAST(@Remaining AS VARCHAR(10)) +
+                    ' remains for this year.';
+
+        PRINT 'To: ' + @MemberEmail;
+        PRINT @Body;
+      
+
+        FETCH NEXT FROM cur_NearLimit
+        INTO @MemberName, @MemberEmail, @BenefitUsed, @AnnualLimit;
+    END
+
+    CLOSE cur_NearLimit;
+    DEALLOCATE cur_NearLimit;
+END;
+GO
 
