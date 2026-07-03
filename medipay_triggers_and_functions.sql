@@ -42,7 +42,7 @@ BEGIN
     JOIN   BenefitPlan bp ON bp.PlanId = m.PlanId
     WHERE  m.MemberNo = @MemberNo;
 
-    RETURN ISNULL(@Remaining, 0);
+    RETURN ISNULL(@Remaining, 0.00);
 END;
 GO
 
