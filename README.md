@@ -1,6 +1,6 @@
 
 
-# MediPay — Medical Aid Claims & Payments Databases Project
+# MediPay - Medical Aid Claims & Payments Databases Project
 
 A T-SQL project simulation of a medical aid scheme's claims and payment processing system.
 
