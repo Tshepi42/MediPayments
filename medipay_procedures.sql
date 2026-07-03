@@ -127,7 +127,7 @@ BEGIN
                bp.AnnualLimit
         FROM   Member m
         JOIN   BenefitPlan bp ON bp.PlanId = m.PlanId
-        WHERE  m.BenefitUsed >= (bp.AnnualLimit * 0.80);
+        WHERE  m.BenefitUsed >= (bp.AnnualLimit * 0.8);
 
     OPEN cur_NearLimit;
 
